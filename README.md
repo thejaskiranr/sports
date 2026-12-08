@@ -1,6 +1,6 @@
-# The Sports Ecosystem — Interactive Presentation
+# Sports Ecosystem — Causal Loop Explorer
 
-A cinematic, browser-based presentation prototype using Reveal.js, D3.js, Three.js and GSAP.
+A standalone interactive causal-loop map for the Indian sports ecosystem, built with D3.js and Vite.
 
 ## Run locally
 
@@ -13,23 +13,20 @@ npm run dev
 
 Open the local URL printed by Vite (usually http://localhost:5173).
 
-For a production build:
+## Interactions
+- Select R1–R4 or B1–B4 to isolate a feedback mechanism.
+- Select **Integrated-school gap** to inspect the additional structural problem connected to the proposed intervention.
+- Drag to pan and scroll to zoom.
+- Use Fit, + and − controls to adjust the view.
+- Export the diagram as SVG.
+- Toggle proposed causal hypotheses on and off.
 
-```bash
-npm run build
-npm run preview
-```
+## Model integrity notes
+- R4 is deliberately labelled **Open causal chain**, not a completed reinforcing loop. The currently described PE-teacher → NGO reliance → family cost mechanism has no supported return path.
+- The additional integrated-school gap is a structural problem relevant to the proposed new sports-and-academics school model. Its amber dashed causal links are hypotheses to validate, not established findings.
+- Loop descriptions and signs are a qualitative research model, not a quantitatively validated forecast.
 
-## Navigation
-- Arrow keys: previous / next chapter
-- Space: next chapter
-- Esc: overview
-- In the CLD chapter: select a loop to isolate its causal links; select it again or use Reset View to return to all links.
-
-## Content note
-This is a presentation-level reconstruction of the supplied sports ecosystem CLD screenshots, not an exact editable copy of the original FigJam. R4 is marked “Reinforcing · verify” because the supplied loop key describes a chain but does not show a closed feedback path. Validate the causal structure before presenting it as a completed reinforcing loop.
-
-## Customisation
-- Loop labels, descriptions, nodes and links: `src/main.js`
-- Visual design: `src/style.css`
-- Story sequence and slide text: `index.html`
+## Files
+- `src/main.js`: variables, loop definitions, causal links and interactions.
+- `src/style.css`: visual system and responsive layout.
+- `index.html`: standalone explorer interface.
