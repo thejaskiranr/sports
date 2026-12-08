@@ -1,112 +1,146 @@
-import Reveal from 'reveal.js';
-import 'reveal.js/dist/reveal.css';
-import 'reveal.js/dist/theme/black.css';
-import * as THREE from 'three';
 import * as d3 from 'd3';
-import { gsap } from 'gsap';
 import './style.css';
 
-const loops = [
- {id:'R1',name:'Medal engine',type:'Reinforcing',color:'#b7e76a',desc:'Medals → culture → budget → grassroots funding → facilities and PE teachers → school participation → talent pipeline → medals'},
- {id:'B1',name:'Narrowing base',type:'Balancing',color:'#a78bfa',desc:'Medals → elite funding share (+) → grassroots funding (−) → talent pipeline → medals'},
- {id:'R2',name:'Cost-driven dropout',type:'Reinforcing',color:'#ff765e',desc:'Grassroots funding (−) → out-of-pocket cost → family strain → athlete dropout (−) → talent pipeline → medals → culture → budget → grassroots funding'},
- {id:'R3',name:'Career belief',type:'Reinforcing',color:'#53b9ed',desc:'Budget → financial security after sport → perceived career viability (+) → athlete dropout (−) → talent pipeline → medals → culture → budget'},
- {id:'B2',name:'Academic squeeze',type:'Balancing',color:'#f3a34b',desc:'Talent pipeline → training load → academic-sport conflict → athlete dropout (−) → talent pipeline'},
- {id:'B3',name:'Injury limit',type:'Balancing',color:'#ec55b9',desc:'Talent pipeline → training load → injuries → athlete dropout (−) → talent pipeline; sports medicine (−) → injuries'},
- {id:'R4',name:'Burden shifted to NGOs',type:'Chain · verify',color:'#55c8b7',desc:'PE teachers (−) → reliance on NGOs (−, delayed) → out-of-pocket cost. This is currently a causal chain, not a closed loop.'},
- {id:'B4',name:'Reactive accountability',type:'Balancing',color:'#f2c34e',desc:'Non-merit selection → public pressure → transparency and accountability → non-merit selection (−)'}
+const groups = [
+ {id:'school',name:'SCHOOL SYSTEM',x:60,y:70,w:340,h:690,color:'#9db9d5'},
+ {id:'talent',name:'ATHLETE PATHWAY',x:440,y:70,w:340,h:690,color:'#b5a1d8'},
+ {id:'capacity',name:'CAPACITY & HEALTH',x:820,y:70,w:340,h:690,color:'#8dbdb0'},
+ {id:'money',name:'MONEY & GOVERNANCE',x:1200,y:70,w:340,h:690,color:'#d5b27d'}
+];
+const nodes = [
+ {id:'academic',label:'Academic pressure\n& workload',x:140,y:165,g:'school'},
+ {id:'time',label:'Time available\nfor sport',x:140,y:285,g:'school'},
+ {id:'pe',label:'Qualified PE teacher\ncapacity',x:300,y:165,g:'school'},
+ {id:'curriculum',label:'Structured PE\ncurriculum',x:300,y:285,g:'school'},
+ {id:'infra',label:'School sports facilities\n& equipment',x:140,y:430,g:'school'},
+ {id:'participation',label:'Student sports\nparticipation',x:300,y:560,g:'school'},
+ {id:'fitness',label:'Student physical\nfitness',x:140,y:670,g:'school'},
+ {id:'integratedGap',label:'Absence of an integrated\nsports + academics\nschool model',x:230,y:800,g:'school',special:true},
+ {id:'accessGap',label:'Unequal access to\nstructured sport',x:540,y:165,g:'talent'},
+ {id:'grassroots',label:'Grassroots\ntalent pool',x:700,y:285,g:'talent'},
+ {id:'identify',label:'Talent identification\n& assessment',x:540,y:430,g:'talent'},
+ {id:'pathway',label:'Athlete development\npathway',x:700,y:560,g:'talent'},
+ {id:'retention',label:'Athlete\nretention',x:540,y:670,g:'talent'},
+ {id:'dropout',label:'Athlete\ndropout',x:700,y:800,g:'talent'},
+ {id:'coachGap',label:'Fragmented coaching\n& progression',x:920,y:165,g:'capacity'},
+ {id:'training',label:'Training load\n& competition demand',x:1080,y:285,g:'capacity'},
+ {id:'conflict',label:'Academic–sport\nconflict',x:920,y:430,g:'capacity'},
+ {id:'injuries',label:'Injuries, burnout\n& overtraining',x:1080,y:560,g:'capacity'},
+ {id:'support',label:'Sports science, nutrition\n& recovery support',x:920,y:670,g:'capacity'},
+ {id:'healthGap',label:'Gaps in athlete health\n& recovery support',x:1080,y:800,g:'capacity'},
+ {id:'budget',label:'Public sports\nbudget',x:1300,y:165,g:'money'},
+ {id:'elite',label:'Elite funding\nshare',x:1460,y:285,g:'money'},
+ {id:'grassFunding',label:'Grassroots & school\nsports funding',x:1300,y:430,g:'money'},
+ {id:'cost',label:'Out-of-pocket\nfamily cost',x:1460,y:560,g:'money'},
+ {id:'security',label:'Post-career financial\n& employment support',x:1300,y:670,g:'money'},
+ {id:'governance',label:'Transparency &\naccountability',x:1460,y:800,g:'money'}
 ];
 
-const nodes = [
- ['budget','Total sports budget',110,100,'money'],['elite','Elite funding share',110,210,'money'],['grass','Grassroots and school funding',300,155,'money'],
- ['cost','Out-of-pocket cost',485,245,'money'],['strain','Family financial strain',655,245,'money'],['security','Financial security after sport',300,55,'money'],
- ['culture','Sports culture and priority',760,55,'culture'],['career','Perceived career viability',760,145,'culture'],['conflict','Academic-sport conflict',760,235,'culture'],
- ['reliance','Reliance on NGOs and academies',980,65,'capacity'],['coaches','Trained PE teachers and coaches',1160,65,'capacity'],['facility','Facility access',980,155,'capacity'],
- ['medicine','Sports medicine and nutrition',980,245,'capacity'],['injuries','Injuries',1160,245,'capacity'],
- ['participation','School participation',1390,100,'pathway'],['dropout','Athlete dropout',1390,215,'pathway'],['talent','Talent pipeline',1570,155,'pathway'],
- ['load','Training and competition load',1760,215,'pathway'],['medals','International medals',1760,100,'pathway'],
- ['selection','Non-merit selection',1950,245,'governance'],['pressure','Public pressure from viral cases',2110,245,'governance'],['account','Transparency and accountability',2270,245,'governance']
-].map(([id,label,x,y,group])=>({id,label,x,y,group}));
+const loops = [
+ {id:'R1',name:'School participation & fitness',type:'Reinforcing',desc:'Better PE capacity and curriculum increase participation; participation improves fitness, which can encourage continued participation. This is a local school-level reinforcing loop.'},
+ {id:'R2',name:'Grassroots talent development',type:'Reinforcing',desc:'Participation expands the grassroots pool; identification and development improve retention; a stronger pathway can increase the visibility and value of grassroots sport. Dropout reduces the pool.'},
+ {id:'R3',name:'Funding & implementation',type:'Reinforcing',desc:'Public investment can improve school and grassroots facilities. Usable facilities support participation and strengthen the case for continued investment. Implementation delays and maintenance gaps weaken this mechanism.'},
+ {id:'R4',name:'Career viability & retention',type:'Reinforcing',desc:'Post-career support can improve perceived career viability, supporting retention and strengthening the athlete pathway. This loop needs evidence on the actual support mechanisms and athlete perceptions.'},
+ {id:'B1',name:'Academic pressure constraint',type:'Balancing',desc:'Academic pressure reduces time available for sport, constraining participation and the grassroots pipeline.'},
+ {id:'B2',name:'Training load & injury constraint',type:'Balancing',desc:'Higher training load can increase injury and burnout risk; this can reduce retention and constrain the talent pathway. Recovery support moderates the risk.'},
+ {id:'B3',name:'Elite funding concentration',type:'Balancing',desc:'A greater share of funding concentrated at elite level can reduce resources available to grassroots and school sport, constraining the future talent base.'},
+ {id:'B4',name:'Accountability response',type:'Balancing',desc:'Non-merit selection can trigger public pressure; stronger transparency and accountability can reduce non-merit selection. The strength and delay of this response require evidence.'}
+];
 
 const links = [
- ['medals','culture','R1','+'],['culture','budget','R1','+'],['budget','grass','R1','+'],['grass','facility','R1','+'],['grass','coaches','R1','+'],['facility','participation','R1','+'],['coaches','participation','R1','+'],['participation','talent','R1','+'],['talent','medals','R1','+'],
- ['medals','elite','B1','+'],['elite','grass','B1','−'],['grass','talent','B1','+'],
- ['grass','cost','R2','−'],['cost','strain','R2','+'],['strain','dropout','R2','+'],['dropout','talent','R2','−'],['talent','medals','R2','+'],['medals','culture','R2','+'],['culture','budget','R2','+'],['budget','grass','R2','+'],
- ['budget','security','R3','+'],['security','career','R3','+'],['career','dropout','R3','−'],['dropout','talent','R3','−'],['talent','medals','R3','+'],['medals','culture','R3','+'],['culture','budget','R3','+'],
- ['talent','load','B2','+'],['load','conflict','B2','+'],['conflict','dropout','B2','+'],['dropout','talent','B2','−'],
- ['talent','load','B3','+'],['load','injuries','B3','+'],['injuries','dropout','B3','+'],['dropout','talent','B3','−'],['medicine','injuries','B3','−'],
- ['coaches','reliance','R4','−'],['reliance','cost','R4','+'],
- ['selection','pressure','B4','+'],['pressure','account','B4','+'],['account','selection','B4','−'],['selection','dropout','B4','+']
-].map(([source,target,loop,sign])=>({source,target,loop,sign}));
+ // R1: school participation and fitness
+ ['pe','curriculum','R1','+'],['curriculum','participation','R1','+'],['time','participation','R1','+'],['infra','participation','R1','+'],['participation','fitness','R1','+'],['fitness','participation','R1','+'],
+ // R2: talent development
+ ['participation','grassroots','R2','+'],['grassroots','identify','R2','+'],['identify','pathway','R2','+'],['pathway','retention','R2','+'],['retention','dropout','R2','−'],['dropout','grassroots','R2','−'],
+ // R3: investment and usable provision, shown as a hypothesised loop
+ ['budget','grassFunding','R3','+'],['grassFunding','infra','R3','+'],['infra','participation','R3','+'],['participation','budget','R3','+','hypothesis'],
+ // R4: career viability, do not imply support automatically creates jobs
+ ['security','retention','R4','+'],['retention','pathway','R4','+'],['pathway','security','R4','+','hypothesis'],
+ // B1 academic pressure
+ ['academic','time','B1','−'],['time','participation','B1','+'],['participation','grassroots','B1','+'],
+ // B2 injury / load
+ ['pathway','training','B2','+'],['training','injuries','B2','+'],['injuries','retention','B2','−'],['support','injuries','B2','−'],
+ // B3 elite concentration
+ ['elite','grassFunding','B3','−'],['grassFunding','grassroots','B3','+'],['grassroots','elite','B3','+','hypothesis'],
+ // B4 accountability
+ ['governance','retention','B4','+','hypothesis'],
+ // Cross-system constraints
+ ['conflict','dropout','B1','+'],['coachGap','retention','R2','−'],['healthGap','injuries','B2','+'],
+ // New structural problem: absence of integrated sports-academic school model
+ ['integratedGap','accessGap','NEW','+','hypothesis'],
+ ['integratedGap','conflict','NEW','+','hypothesis'],
+ ['integratedGap','coachGap','NEW','+','hypothesis'],
+ ['integratedGap','healthGap','NEW','+','hypothesis'],
+ ['accessGap','participation','NEW','−','hypothesis'],
+ ['coachGap','pathway','NEW','−','hypothesis'],
+ ['healthGap','retention','NEW','−','hypothesis']
+].map(([source,target,loop,sign,flag])=>({source,target,loop,sign,flag:flag||'documented'}));
 
-const loopList=document.querySelector('#loop-list');
-loops.forEach(loop=>{
- const b=document.createElement('button'); b.className='loop-item'; b.dataset.loop=loop.id;
- b.innerHTML=`<span class="loop-dot" style="--loop:${loop.color}">${loop.id}</span><span class="loop-copy"><b>${loop.name}</b><small>${loop.type}</small></span><span class="loop-arrow">↗</span>`;
- b.addEventListener('click',()=>selectLoop(loop.id)); loopList.appendChild(b);
-});
-const svg=d3.select('#causal-map').attr('viewBox','0 0 2350 340').attr('preserveAspectRatio','xMidYMid meet');
+const nodeById=new Map(nodes.map(d=>[d.id,d]));
+const svg=d3.select('#causal-map').attr('viewBox','0 0 1600 920').attr('preserveAspectRatio','xMidYMid meet');
 const defs=svg.append('defs');
-loops.forEach(l=>defs.append('marker').attr('id',`arrow-${l.id}`).attr('viewBox','0 -5 10 10').attr('refX',9).attr('refY',0).attr('markerWidth',5).attr('markerHeight',5).attr('orient','auto').append('path').attr('d','M0,-5L10,0L0,5').attr('fill',l.color));
-const nodeById=new Map(nodes.map(n=>[n.id,n]));
-const pathFor=d=>{
- const a=nodeById.get(d.source),b=nodeById.get(d.target),sx=a.x+68,sy=a.y+21,tx=b.x-68,ty=b.y+21,mid=(sx+tx)/2;
- return `M${sx},${sy} C${mid},${sy} ${mid},${ty} ${tx},${ty}`;
-};
-const linkG=svg.append('g');
-const link=linkG.selectAll('path').data(links).join('path').attr('class','causal-link').attr('d',pathFor).attr('stroke',d=>loops.find(l=>l.id===d.loop).color).attr('marker-end',d=>`url(#arrow-${d.loop})`);
-const labels=linkG.selectAll('text').data(links).join('text').attr('class','polarity')
- .attr('x',d=>(nodeById.get(d.source).x+nodeById.get(d.target).x)/2)
- .attr('y',d=>(nodeById.get(d.source).y+nodeById.get(d.target).y)/2-5).text(d=>d.sign);
-const nodeG=svg.append('g').selectAll('g').data(nodes).join('g').attr('class',d=>`node node-${d.group}`).attr('transform',d=>`translate(${d.x-68},${d.y})`);
-nodeG.append('rect').attr('width',136).attr('height',42).attr('rx',5);
-nodeG.append('text').attr('x',68).attr('y',17).text(d=>d.label.length>23?d.label.slice(0,21)+'…':d.label);
-nodeG.append('title').text(d=>d.label);
+defs.append('marker').attr('id','arrow-positive').attr('viewBox','0 -5 10 10').attr('refX',9).attr('refY',0).attr('markerWidth',5).attr('markerHeight',5).attr('orient','auto').append('path').attr('d','M0,-5L10,0L0,5').attr('fill','#a6c69a');
+defs.append('marker').attr('id','arrow-negative').attr('viewBox','0 -5 10 10').attr('refX',9).attr('refY',0).attr('markerWidth',5).attr('markerHeight',5).attr('orient','auto').append('path').attr('d','M0,-5L10,0L0,5').attr('fill','#df8b7b');
+defs.append('marker').attr('id','arrow-hypothesis').attr('viewBox','0 -5 10 10').attr('refX',9).attr('refY',0).attr('markerWidth',5).attr('markerHeight',5).attr('orient','auto').append('path').attr('d','M0,-5L10,0L0,5').attr('fill','#d6b76d');
 
-let activeLoop=null;
-function selectLoop(id){
- activeLoop=activeLoop===id?null:id;
- const selected=activeLoop;
- link.classed('dimmed',d=>!!selected&&d.loop!==selected).classed('active',d=>!!selected&&d.loop===selected);
- labels.classed('dimmed',d=>!!selected&&d.loop!==selected);
- nodeG.classed('dimmed',d=>!!selected&&!links.some(l=>l.loop===selected&&(l.source===d.id||l.target===d.id)));
- document.querySelectorAll('.loop-item').forEach(b=>b.classList.toggle('selected',b.dataset.loop===selected));
- document.querySelector('#diagram-status').textContent=selected?`${selected} / ${loops.find(l=>l.id===selected).name.toUpperCase()}`:'ALL RELATIONSHIPS';
+const root=svg.append('g').attr('class','zoom-root');
+const groupG=root.append('g').selectAll('g').data(groups).join('g').attr('class','group-frame');
+groupG.append('rect').attr('x',d=>d.x).attr('y',d=>d.y).attr('width',d=>d.w).attr('height',d=>d.h).attr('rx',12).attr('stroke',d=>d.color);
+groupG.append('text').attr('x',d=>d.x+18).attr('y',d=>d.y+28).text(d=>d.name);
+
+const nodeW=142,nodeH=58;
+function pathFor(d){
+ const a=nodeById.get(d.source),b=nodeById.get(d.target);
+ const dx=b.x-a.x,dy=b.y-a.y;
+ const sx=a.x+(dx===0?0:Math.sign(dx)*nodeW*.43), sy=a.y+(dy===0?nodeH/2:Math.sign(dy)*nodeH*.28);
+ const tx=b.x-(dx===0?0:Math.sign(dx)*nodeW*.43), ty=b.y+(dy===0?-nodeH/2:-Math.sign(dy)*nodeH*.28);
+ const bend=Math.max(28,Math.min(150,Math.abs(dx)*.28));
+ return `M${sx},${sy} C${sx+Math.sign(dx||1)*bend},${sy} ${tx-Math.sign(dx||1)*bend},${ty} ${tx},${ty}`;
 }
-document.querySelector('#reset-diagram').addEventListener('click',()=>{if(activeLoop)selectLoop(activeLoop);});
+const linkLayer=root.append('g').attr('class','links');
+const link=linkLayer.selectAll('path').data(links).join('path')
+ .attr('class',d=>`causal-link ${d.flag==='hypothesis'?'hypothesis':''}`)
+ .attr('d',pathFor)
+ .attr('stroke',d=>d.flag==='hypothesis'?'#d6b76d':d.sign==='+'?'#a6c69a':'#df8b7b')
+ .attr('marker-end',d=>d.flag==='hypothesis'?'url(#arrow-hypothesis)':d.sign==='+'?'url(#arrow-positive)':'url(#arrow-negative)');
+const polarity=linkLayer.selectAll('text').data(links).join('text').attr('class','polarity').attr('x',d=>(nodeById.get(d.source).x+nodeById.get(d.target).x)/2).attr('y',d=>(nodeById.get(d.source).y+nodeById.get(d.target).y)/2-7).text(d=>d.sign);
+const nodeLayer=root.append('g').attr('class','nodes');
+const nodeG=nodeLayer.selectAll('g').data(nodes).join('g').attr('class',d=>`node ${d.special?'problem-node':''} group-${d.g}`).attr('transform',d=>`translate(${d.x-nodeW/2},${d.y-nodeH/2})`);
+nodeG.append('rect').attr('width',nodeW).attr('height',nodeH).attr('rx',8);
+nodeG.append('text').attr('x',nodeW/2).attr('y',d=>d.label.split('\n').length===3?17:23).each(function(d){d3.select(this).selectAll('tspan').data(d.label.split('\n')).join('tspan').attr('x',nodeW/2).attr('dy',(v,i)=>i===0?0:15).text(v=>v);});
+nodeG.append('title').text(d=>d.label.replaceAll('\n',' '));
 
-const deck=new Reveal(document.querySelector('.reveal'),{
- hash:true,progress:false,controls:true,controlsLayout:'edges',controlsBackArrows:'faded',
- transition:'fade',transitionSpeed:'slow',backgroundTransition:'fade',
- keyboard:true,overview:true,center:false,width:1440,height:900,margin:0.04,
- minScale:0.45,maxScale:1.25,disableLayout:true
+const list=d3.select('#loop-list');
+loops.forEach(l=>{
+ const b=list.append('button').attr('class','loop-item').attr('data-loop',l.id);
+ b.html(`<span class="loop-id">${l.id}</span><span><b>${l.name}</b><small>${l.type}</small></span><span class="loop-chevron">↗</span>`);
+ b.on('click',()=>selectLoop(l.id));
 });
-await deck.initialize();
-const progress=document.querySelector('#progress-bar');
-function updateProgress(){const p=(deck.getIndices().h/(deck.getTotalSlides()-1))*100;progress.style.width=`${p}%`;}
-deck.on('slidechanged',updateProgress);updateProgress();
-function animateSlide(slide){
- const targets=slide.querySelectorAll('.overline,h1,h2,.statement-block,.system-card,.dynamic-panel,.lever-row > div,.hero-stamp');
- gsap.fromTo(targets,{y:22,opacity:0},{y:0,opacity:1,duration:.75,stagger:.07,ease:'power3.out',clearProps:'all'});
-}
-deck.on('slidechanged',e=>animateSlide(e.currentSlide));
-animateSlide(document.querySelector('.present')||document.querySelector('section'));
+list.append('button').attr('class','loop-item problem-filter').attr('data-loop','NEW').html('<span class="loop-id">!</span><span><b>Integrated-school gap</b><small>Structural problem · proposed causal links</small></span><span class="loop-chevron">↗</span>').on('click',()=>selectLoop('NEW'));
 
-const mount=document.querySelector('#field-scene');
-const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,100);camera.position.set(0,4,13);
-const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.setClearColor(0x000000,0);mount.appendChild(renderer.domElement);
-const group=new THREE.Group();scene.add(group);
-const lineMat=new THREE.LineBasicMaterial({color:0x9eb88c,transparent:true,opacity:.22});
-function addLine(points){group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),lineMat));}
-const w=18,h=10;
-addLine([new THREE.Vector3(-w/2,0,-h/2),new THREE.Vector3(w/2,0,-h/2),new THREE.Vector3(w/2,0,h/2),new THREE.Vector3(-w/2,0,h/2),new THREE.Vector3(-w/2,0,-h/2)]);
-addLine([new THREE.Vector3(0,0,-h/2),new THREE.Vector3(0,0,h/2)]);
-const circlePts=[];for(let i=0;i<=96;i++){const a=i/96*Math.PI*2;circlePts.push(new THREE.Vector3(Math.cos(a)*1.65,0,Math.sin(a)*1.65));}addLine(circlePts);
-for(const x of [-w/2+1,w/2-1]){const z1=-2.1,z2=2.1;addLine([new THREE.Vector3(x,0,z1),new THREE.Vector3(x+(x<0?2:-2),0,z1),new THREE.Vector3(x+(x<0?2:-2),0,z2),new THREE.Vector3(x,0,z2)]);}
-const pts=new Float32Array(360*3);for(let i=0;i<360;i++){pts[i*3]=(Math.random()-.5)*24;pts[i*3+1]=Math.random()*5-1;pts[i*3+2]=(Math.random()-.5)*18;}
-const pgeo=new THREE.BufferGeometry();pgeo.setAttribute('position',new THREE.BufferAttribute(pts,3));
-const points=new THREE.Points(pgeo,new THREE.PointsMaterial({color:0xc9f36a,size:.025,transparent:true,opacity:.65}));scene.add(points);
-function render(){requestAnimationFrame(render);group.rotation.y=Math.sin(performance.now()*.00012)*.04;points.rotation.y+=.00012;renderer.render(scene,camera);}render();
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+let active=null;
+function selectLoop(id){
+ active=active===id?null:id;
+ link.classed('dimmed',d=>!!active&&d.loop!==active).classed('active',d=>!!active&&d.loop===active);
+ polarity.classed('dimmed',d=>!!active&&d.loop!==active);
+ nodeG.classed('dimmed',d=>!!active&&!links.some(l=>l.loop===active&&(l.source===d.id||l.target===d.id)));
+ d3.selectAll('.loop-item').classed('selected',function(){return this.dataset.loop===active;});
+ const l=loops.find(d=>d.id===active);
+ d3.select('#diagram-status').text(active==='NEW'?'STRUCTURAL PROBLEM / INTEGRATED-SCHOOL GAP':l?active+' / '+l.name.toUpperCase():'ALL RELATIONSHIPS');
+ d3.select('#detail-title').text(active==='NEW'?'Absence of an integrated sports-academic school model':l?l.name:'How to read this system');
+ d3.select('#detail-copy').text(active==='NEW'?'This is an additional structural problem for the proposed intervention. The causal links are hypotheses to test: without an integrated institution, access, academic scheduling, coaching coordination and health support may remain fragmented. The proposed school model is intended to address these gaps; its effectiveness must be tested.':l?l.desc:'Choose a loop or the integrated-school gap to inspect its mechanism. Dashed amber links are proposed causal hypotheses, not established findings.');
+}
+d3.select('#reset-diagram').on('click',()=>{active=null;selectLoop('');});
+d3.select('#reset-diagram').on('click',()=>{link.classed('dimmed',false).classed('active',false);polarity.classed('dimmed',false);nodeG.classed('dimmed',false);d3.selectAll('.loop-item').classed('selected',false);d3.select('#diagram-status').text('ALL RELATIONSHIPS');d3.select('#detail-title').text('How to read this system');d3.select('#detail-copy').text('Choose a loop or the integrated-school gap to inspect its mechanism. Dashed amber links are proposed causal hypotheses, not established findings.');});
+const zoom=d3.zoom().scaleExtent([.55,2.5]).on('zoom',e=>root.attr('transform',e.transform));
+svg.call(zoom);
+d3.select('#zoom-in').on('click',()=>svg.transition().call(zoom.scaleBy,1.25));
+d3.select('#zoom-out').on('click',()=>svg.transition().call(zoom.scaleBy,.8));
+d3.select('#fit-view').on('click',()=>svg.transition().call(zoom.transform,d3.zoomIdentity));
+d3.select('#download-svg').on('click',()=>{
+ const clone=document.querySelector('#causal-map').cloneNode(true);
+ clone.setAttribute('xmlns','http://www.w3.org/2000/svg');
+ const blob=new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sports-ecosystem-causal-loop.svg';a.click();URL.revokeObjectURL(url);
+});
+d3.select('#toggle-hypotheses').on('click',function(){const hidden=link.classed('hypothesis-hidden');link.classed('hypothesis-hidden',!hidden);polarity.classed('hypothesis-hidden',!hidden);this.textContent=hidden?'HIDE HYPOTHESES':'SHOW HYPOTHESES';});
