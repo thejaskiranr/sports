@@ -55,7 +55,7 @@ const links=[
 ['medals','elite','B1','+'],['elite','grassFunding','B1','−'],['grassFunding','grassroots','B1','+'],['grassroots','medals','B1','+'],
 ['grassFunding','cost','R2','−'],['cost','strain','R2','+'],['strain','dropout','R2','+'],['dropout','grassroots','R2','−'],['grassroots','medals','R2','+'],['medals','culture','R2','+'],['culture','budget','R2','+'],['budget','grassFunding','R2','+'],
 ['budget','security','R3','+'],['security','retention','R3','+'],['retention','grassroots','R3','+'],['grassroots','medals','R3','+'],['medals','culture','R3','+'],['culture','budget','R3','+'],
-['grassroots','load','B2','+'],['load','conflict','B2','+'],['conflict','dropout','B2','+'],['dropout','grassroots','B2','−'],['academic','conflict','B2','+'],['time','conflict','B2','−'],
+['grassroots','load','B2','+'],['load','conflict','B2','+'],['conflict','dropout','B2','+'],['dropout','grassroots','B2','−'],['academic','time','B2','−'],['academic','conflict','B2','+'],['time','conflict','B2','−'],
 ['grassroots','load','B3','+'],['load','injuries','B3','+'],['injuries','dropout','B3','+'],['dropout','grassroots','B3','−'],['healthGap','injuries','B3','+'],
 ['pe','ngo','R4','−'],['ngo','cost','R4','+'],
 ['nonmerit','pressure','B4','+'],['pressure','account','B4','+'],['account','nonmerit','B4','−'],
