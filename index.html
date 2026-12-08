@@ -1,98 +1,23 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#101714" />
-  <title>The Sports Ecosystem — A Systems Story</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111713">
+<title>Sports Ecosystem | Causal Loop Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div class="grain"></div>
-  <div id="field-scene" aria-hidden="true"></div>
-  <div class="topline"><span>FIELD NOTES / 01</span><span>SPORTS ECOSYSTEM · SYSTEMS STUDY</span><span class="live-dot">INTERACTIVE PRESENTATION</span></div>
-  <div class="progress-track"><div id="progress-bar"></div></div>
-  <main class="reveal">
-    <div class="slides">
-      <section class="hero-slide" data-background-color="#101714">
-        <div class="hero-kicker"><span class="eyebrow">A SYSTEMS THINKING STUDY</span><span class="index">INDIA / 2026</span></div>
-        <div class="hero-content">
-          <p class="overline">BEYOND THE PODIUM</p>
-          <h1>THE<br><em>SPORTS</em><br>ECOSYSTEM<span class="period">.</span></h1>
-          <div class="hero-bottom">
-            <p class="hero-desc">Why does sporting talent emerge, thrive, or disappear?<br>A systems view of the forces shaping the athlete pathway.</p>
-            <div class="scroll-cue"><span class="cue-line"></span><span>ENTER THE SYSTEM</span></div>
-          </div>
-        </div>
-        <div class="hero-stamp">A STUDY OF<br>FEEDBACK<br> & CONSEQUENCE</div>
-      </section>
-      <section class="chapter-slide" data-background-color="#101714">
-        <div class="chapter-head"><span class="eyebrow">01 / THE QUESTION</span><span class="chapter-count">01—07</span></div>
-        <div class="split">
-          <div><p class="overline">THE VISIBLE PROBLEM</p><h2>We celebrate<br>the <em>medal.</em></h2></div>
-          <div class="statement-block"><p class="big-statement">But a medal is an outcome. It is not the system that produced it.</p><p class="muted">Talent depends on a chain of conditions: access, coaching, money, health, education, governance and the belief that a sporting career is worth pursuing.</p></div>
-        </div>
-        <div class="bottom-rule"><span>THE QUESTION</span><span>WHAT MAKES TALENT SUSTAINABLE?</span></div>
-      </section>
-      <section class="chapter-slide" data-background-color="#101714">
-        <div class="chapter-head"><span class="eyebrow">02 / THE SYSTEM</span><span class="chapter-count">02—07</span></div>
-        <p class="overline">FIVE CONNECTED SUBSYSTEMS</p>
-        <h2 class="system-title">Nothing works<br><em>in isolation.</em></h2>
-        <div class="system-grid">
-          <article class="system-card money"><span>01</span><h3>Money</h3><p>Budgets, grassroots funding, family cost and financial security.</p></article>
-          <article class="system-card culture"><span>02</span><h3>Beliefs & culture</h3><p>Sporting priority, career viability and the value placed on sport.</p></article>
-          <article class="system-card capacity"><span>03</span><h3>Capacity & health</h3><p>Facilities, coaches, sports medicine, nutrition and recovery.</p></article>
-          <article class="system-card pathway"><span>04</span><h3>Athlete pathway</h3><p>Participation, talent development, training load and progression.</p></article>
-          <article class="system-card governance"><span>05</span><h3>Governance</h3><p>Selection, public pressure, transparency and accountability.</p></article>
-        </div>
-        <div class="bottom-rule"><span>SYSTEM BOUNDARY</span><span>THE SCHOOL-TO-ELITE SPORTS ECOSYSTEM</span></div>
-      </section>
-      <section class="diagram-slide" data-background-color="#101714">
-        <div class="chapter-head"><span class="eyebrow">03 / THE FEEDBACK MAP</span><span class="chapter-count">03—07</span></div>
-        <div class="diagram-intro"><div><p class="overline">EXPLORE THE CAUSAL LOOP DIAGRAM</p><h2>Trace the <em>connections.</em></h2></div><p class="muted">Select a loop to isolate its pathway. Arrows show causal direction; + and − indicate whether variables move together or in opposite directions.</p></div>
-        <div class="diagram-layout">
-          <aside class="loop-list" id="loop-list"></aside>
-          <div class="diagram-wrap">
-            <div class="diagram-toolbar"><span id="diagram-status">ALL RELATIONSHIPS</span><button id="reset-diagram">RESET VIEW ↗</button></div>
-            <svg id="causal-map" role="img" aria-label="Interactive causal loop diagram"></svg>
-            <div class="diagram-foot"><span>+ SAME DIRECTION</span><span>− OPPOSITE DIRECTION</span><span>SELECT A LOOP TO TRACE</span></div>
-          </div>
-        </div>
-      </section>
-      <section class="chapter-slide loop-chapter" data-background-color="#101714">
-        <div class="chapter-head"><span class="eyebrow">04 / THE DYNAMICS</span><span class="chapter-count">04—07</span></div>
-        <p class="overline">TWO OPPOSING REINFORCING CYCLES</p>
-        <div class="dynamic-grid">
-          <div class="dynamic-panel positive"><span class="loop-tag">R1 / REINFORCING</span><h2>The medal<br><em>engine.</em></h2><p>Success can build sporting culture, strengthen budget support and expand the grassroots base that produces future athletes.</p><div class="cycle-line">MEDALS → CULTURE → BUDGET → GRASSROOTS → PARTICIPATION → TALENT → MEDALS</div></div>
-          <div class="dynamic-panel negative"><span class="loop-tag">R2 / REINFORCING</span><h2>The cost<br><em>trap.</em></h2><p>When public support is weak, families absorb more cost. Financial strain can push athletes out, weakening the future talent pipeline.</p><div class="cycle-line">LOWER FUNDING → HIGHER COST → FAMILY STRAIN → DROPOUT → WEAKER PIPELINE</div></div>
-        </div>
-        <div class="bottom-rule"><span>SYSTEM BEHAVIOUR</span><span>THE SAME SYSTEM CAN REINFORCE SUCCESS OR DECLINE</span></div>
-      </section>
-      <section class="chapter-slide intervention-slide" data-background-color="#101714">
-        <div class="chapter-head"><span class="eyebrow">05 / THE INTERVENTION</span><span class="chapter-count">05—07</span></div>
-        <div class="split intervention-split">
-          <div><p class="overline">A POSSIBLE LEVER</p><h2>Build the<br><em>base.</em></h2></div>
-          <div class="statement-block"><p class="big-statement">What if schools became the connected infrastructure for participation, talent development and community sport?</p><p class="muted">A distributed network could make facilities, coaching and competition more accessible. The intervention must also address affordability, health, academic flexibility and transparent progression.</p></div>
-        </div>
-        <div class="lever-row">
-          <div><span>01</span><b>ACCESS</b><small>Shared facilities & equipment</small></div>
-          <div><span>02</span><b>CAPACITY</b><small>Qualified coaches & PE support</small></div>
-          <div><span>03</span><b>RETENTION</b><small>Health, recovery & affordability</small></div>
-          <div><span>04</span><b>PROGRESSION</b><small>Competition & fair selection</small></div>
-        </div>
-        <div class="bottom-rule"><span>DESIGN HYPOTHESIS</span><span>INTERVENE AT MULTIPLE POINTS, NOT JUST INFRASTRUCTURE</span></div>
-      </section>
-      <section class="closing-slide" data-background-color="#c9f36a">
-        <div class="chapter-head"><span class="eyebrow">06 / THE FUTURE</span><span class="chapter-count">06—07</span></div>
-        <p class="overline">FROM ISOLATED EFFORTS TO A CONNECTED SYSTEM</p>
-        <h2>Don't just<br>find talent.<br><em>Keep it in play.</em></h2>
-        <div class="closing-bottom"><p>A sustainable sports ecosystem is measured not only by the medals it wins, but by the people it enables to participate, progress, recover and remain in sport.</p><span>END OF STUDY / 2026</span></div>
-      </section>
-    </div>
-  </main>
-  <div class="nav-hint"><span>← →</span> NAVIGATE <span class="hint-divider">/</span> <span>ESC</span> OVERVIEW</div>
-  <script type="module" src="/src/main.js"></script>
-</body>
-</html>
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">S</span><span>SPORTS SYSTEMS / INDIA</span></a><span class="top-note">SYSTEMS STUDY · 2026</span><span class="top-status">CAUSAL LOOP EXPLORER</span></header>
+<main>
+<section class="intro"><div><p class="eyebrow">SYSTEMS THINKING / MASTER MAP</p><h1>THE SPORTING<br><em>ECOSYSTEM.</em></h1></div><p class="intro-copy">A map of the conditions that shape access, development and retention of sporting talent. Explore the feedback loops, constraints and structural gaps.</p></section>
+<section class="map-shell">
+<div class="map-head"><div><span class="eyebrow">01 — INTERACTIVE SYSTEM MAP</span><h2>Trace the <em>causes.</em></h2></div><div class="map-actions"><button id="zoom-out" aria-label="Zoom out">−</button><button id="fit-view">FIT</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="download-svg">EXPORT SVG ↗</button></div></div>
+<div class="legend"><span><i class="positive"></i>Positive influence (+)</span><span><i class="negative"></i>Negative influence (−)</span><span><i class="hypothesis"></i>Proposed link / hypothesis</span><span>↗ Arrow = causal direction</span></div>
+<div class="map-layout"><aside class="sidebar"><p class="side-label">FEEDBACK LOOPS</p><div id="loop-list"></div><button id="toggle-hypotheses" class="text-button">HIDE HYPOTHESES</button><div class="detail"><span class="side-label">SELECTED MECHANISM</span><h3 id="detail-title">How to read this system</h3><p id="detail-copy">Choose a loop or the integrated-school gap to inspect its mechanism. Dashed amber links are proposed causal hypotheses, not established findings.</p></div></aside><div class="canvas-wrap"><svg id="causal-map" role="img" aria-label="Interactive causal loop map of the Indian sports ecosystem"></svg><div class="canvas-note">DRAG TO PAN · SCROLL TO ZOOM · SELECT A LOOP TO ISOLATE IT</div></div></div>
+</section>
+<section class="intervention"><div><p class="eyebrow">02 — THE STRUCTURAL GAP</p><h2>What the current system<br>does not <em>integrate.</em></h2></div><div class="intervention-copy"><p>The proposed intervention is not simply another sports facility or an after-school programme. It is a new school model designed from the ground up, where academic learning and athlete development operate as one institution.</p><div class="four-parts"><span>ACADEMICS</span><span>SPORT</span><span>SCIENCE + CARE</span><span>COMMUNITY</span></div><p class="caution">The amber dashed links in the map are hypotheses about how the absence of this integrated model may contribute to the identified gaps. They should be validated through research, not presented as proven causal facts.</p></div></section>
+<footer><span>SPORTS ECOSYSTEM / CAUSAL LOOP STUDY</span><span>RESEARCH MODEL · NOT A QUANTITATIVE FORECAST</span></footer>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body></html>
